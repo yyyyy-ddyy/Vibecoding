@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: forum-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/forum_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# JWT 配置
+jwt:
+  secret: ThisIsAVeryLongSecretKeyForJWTSigningInForumSystem2026PleaseChangeItInProduction
+  expiration: 86400000  # 24小时（毫秒）
+  header: Authorization
+  prefix: "Bearer "
+
+# AI 审核配置
+ai:
+  moderation:
+    enabled: true
+    # 模拟审核模式：true=基于关键词模拟，false=调用真实AI API
+    mock: true
+    # 真实API配置（mock=false时生效）
+    api-url: https://api.openai.com/v1/moderations
+    api-key: your-openai-api-key
+
+# 文件上传
+upload:
+  path: ./uploads/
+  max-size: 10MB
+
+logging:
+  level:
+    com.forum: debug
